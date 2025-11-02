@@ -1,73 +1,134 @@
-# React + TypeScript + Vite
+# 🐍 Snake Game - Modern & Responsive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, clean, and fully responsive implementation of the classic Snake game built with React, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🎮 **Classic Gameplay** - Eat food, grow longer, avoid hitting walls or yourself
+- 📱 **Mobile-Friendly** - Touch controls (swipe & on-screen buttons) for mobile devices
+- ⌨️ **Keyboard Support** - Arrow keys and WASD controls for desktop
+- 🎨 **Clean Design** - Minimalist, elegant UI with smooth animations
+- 💾 **High Score Tracking** - Automatically saves your best score
+- ♿ **Accessible** - Proper ARIA labels and semantic HTML
+- 🚀 **Performance Optimized** - React.memo, useMemo, and efficient rendering
+- 📊 **SEO Friendly** - Comprehensive meta tags and semantic structure
 
-## React Compiler
+## 🎯 How to Play
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+### Desktop
+- **Arrow Keys** or **WASD** - Move the snake
+- **Space** - Pause/Resume
+- **Enter** - Restart after game over
 
-## Expanding the ESLint configuration
+### Mobile
+- **Swipe** - Swipe in any direction to move
+- **On-Screen Buttons** - Use the D-pad controls at the bottom
+- **Tap** - Tap to start the game
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+# Install dependencies
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/              # React components
+│   ├── Header.tsx          # Game header
+│   ├── GameBoard.tsx       # Main game board with snake & food
+│   ├── ScorePanel.tsx      # Score display panel
+│   ├── ControlsPanel.tsx   # Controls instructions
+│   ├── MobileControls.tsx  # Mobile D-pad controls
+│   ├── SEO.tsx             # SEO meta tags component
+│   └── index.ts            # Barrel exports
+│
+├── hooks/                  # Custom React hooks
+│   ├── useGameLoop.ts      # Game loop and movement logic
+│   ├── useKeyboardControls.ts  # Keyboard input handling
+│   ├── useTouchControls.ts     # Touch/swipe input handling
+│   └── index.ts            # Barrel exports
+│
+├── types/                  # TypeScript types
+│   └── game.types.ts       # Game-related types & constants
+│
+├── utils/                  # Helper functions
+│   └── gameHelpers.ts      # Collision detection, food generation
+│
+├── App.tsx                 # Main app component
+└── main.tsx               # Entry point
+```
+
+## 🛠️ Tech Stack
+
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool & dev server
+- **Tailwind CSS 4** - Styling
+- **ESLint** - Code linting
+
+## 🎨 Design Features
+
+- **Responsive Layout** - Adapts to all screen sizes
+- **Touch-Optimized** - Smooth touch interactions on mobile
+- **Constant Speed** - Consistent gameplay experience
+- **Clean Aesthetics** - Zinc color palette for modern look
+- **Smooth Animations** - CSS transitions for fluid movement
+
+## 📱 Mobile Optimization
+
+- Touch and swipe gesture support
+- On-screen D-pad controls
+- Prevents pull-to-refresh interference
+- Optimized button sizes for touch targets
+- Responsive game board scaling
+
+## 🔧 Configuration
+
+Game constants can be modified in `src/types/game.types.ts`:
+
+```typescript
+export const GRID_SIZE = 20      // Grid dimensions (20x20)
+export const CELL_SIZE = 25      // Cell size in pixels
+export const GAME_SPEED = 150    // Game speed in milliseconds
+```
+
+## 📈 Performance
+
+- React.memo for component memoization
+- useMemo for expensive calculations
+- useCallback for stable function references
+- Efficient requestAnimationFrame game loop
+- CSS GPU acceleration (will-change)
+
+## 🌐 Browser Support
+
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 📄 License
+
+MIT License - feel free to use this project for learning or your own games!
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+---
+
+Built with ❤️ using React & Tailwind CSS

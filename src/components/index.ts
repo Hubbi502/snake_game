@@ -1,0 +1,6 @@
+export { default as Header } from './Header'
+export { default as GameBoard } from './GameBoard'
+export { default as ScorePanel } from './ScorePanel'
+export { default as ControlsPanel } from './ControlsPanel'
+export { default as SEO } from './SEO'
+export { default as MobileControls } from './MobileControls'
